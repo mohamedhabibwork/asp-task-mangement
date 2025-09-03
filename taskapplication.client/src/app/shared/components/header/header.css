@@ -1,0 +1,71 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 500;
+  margin-left: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.app-title:hover {
+  opacity: 0.8;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+}
+
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: white;
+}
+
+.user-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Menu styling */
+.mat-mdc-menu-panel {
+  min-width: 200px;
+}
+
+.mat-mdc-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mat-mdc-menu-item mat-icon {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .user-name {
+    display: none;
+  }
+  
+  .app-title {
+    font-size: 18px;
+  }
+}

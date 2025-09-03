@@ -1,0 +1,81 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.login-actions {
+  margin-top: 20px;
+}
+
+.login-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.login-spinner {
+  margin: 0 auto;
+}
+
+.register-link {
+  text-align: center;
+  margin: 16px 0;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.register-link button {
+  font-weight: 500;
+}
+
+.remember-me-section {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.remember-me-section mat-checkbox {
+  font-size: 0.9rem;
+}
+
+mat-card-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+mat-card-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+mat-card-subtitle {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 10px;
+  }
+  
+  .login-card {
+    padding: 16px;
+  }
+}

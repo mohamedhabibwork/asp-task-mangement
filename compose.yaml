@@ -1,0 +1,31 @@
+﻿services:
+  infrastructure:
+    image: infrastructure
+    build:
+      context: .
+      dockerfile: Infrastructure/Dockerfile
+
+  core:
+    image: core
+    build:
+      context: .
+      dockerfile: Core/Dockerfile
+
+  TaskApplication.Server:
+    image: TaskApplication.Server
+    build:
+      context: .
+      dockerfile: TaskApplication.Server/Dockerfile
+
+  TaskApplication.core:
+    image: TaskApplication.core
+    build:
+      context: .
+      dockerfile: TaskApplication.Core/Dockerfile
+
+  TaskApplication.infrastructure:
+    image: TaskApplication.infrastructure
+    build:
+      context: .
+      dockerfile: TaskApplication.Infrastructure/Dockerfile
+

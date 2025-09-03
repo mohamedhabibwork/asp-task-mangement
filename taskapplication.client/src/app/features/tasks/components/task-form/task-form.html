@@ -1,0 +1,59 @@
+<div class="task-form-container">
+  <h2 mat-dialog-title>{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</h2>
+  
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Title *</mat-label>
+        <input matInput formControlName="title" placeholder="Enter task title" maxlength="200">
+        <mat-hint>{{ taskForm.get('title')?.value?.length || 0 }}/200</mat-hint>
+        <mat-error *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+          {{ getErrorMessage('title') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" 
+                  placeholder="Enter task description" 
+                  rows="4" 
+                  maxlength="1000"></textarea>
+        <mat-hint>{{ taskForm.get('description')?.value?.length || 0 }}/1000</mat-hint>
+        <mat-error *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
+          {{ getErrorMessage('description') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Priority *</mat-label>
+        <mat-select formControlName="priority">
+          <mat-option *ngFor="let priority of taskPriorities" [value]="priority.value">
+            <span [class]="'priority-' + priority.value">{{ priority.label }}</span>
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="taskForm.get('priority')?.invalid && taskForm.get('priority')?.touched">
+          {{ getErrorMessage('priority') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Due Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dueDate" placeholder="Select due date">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onCancel()" [disabled]="isLoading">
+      Cancel
+    </button>
+    <button mat-raised-button color="primary" 
+            (click)="onSubmit()" 
+            [disabled]="taskForm.invalid || isLoading">
+      <span *ngIf="!isLoading">{{ isEditMode ? 'Update' : 'Create' }}</span>
+      <mat-spinner *ngIf="isLoading" diameter="20" class="button-spinner"></mat-spinner>
+    </button>
+  </mat-dialog-actions>
+</div>

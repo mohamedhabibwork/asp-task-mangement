@@ -1,0 +1,6 @@
+@TaskApplication.Server_HostAddress = http://localhost:5126
+
+GET {{ TaskApplication.Server_HostAddress }}/weatherforecast/
+Accept: application/json
+
+###

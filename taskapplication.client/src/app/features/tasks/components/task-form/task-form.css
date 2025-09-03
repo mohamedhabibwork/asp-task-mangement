@@ -1,0 +1,87 @@
+.task-form-container {
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.dialog-content {
+  padding: 20px 0;
+  min-height: 300px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.dialog-actions {
+  padding: 16px 0;
+  gap: 8px;
+}
+
+.button-spinner {
+  margin: 0 auto;
+}
+
+/* Priority color coding */
+.priority-1 { /* Low */
+  color: #2196F3;
+}
+
+.priority-2 { /* Medium */
+  color: #FF9800;
+}
+
+.priority-3 { /* High */
+  color: #F44336;
+}
+
+.priority-4 { /* Critical */
+  color: #9C27B0;
+  font-weight: 500;
+}
+
+/* Form field styling */
+mat-form-field {
+  display: block;
+}
+
+mat-hint {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Dialog title styling */
+h2[mat-dialog-title] {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Textarea specific styling */
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Button styling */
+button[mat-raised-button] {
+  min-width: 80px;
+}
+
+/* Loading state */
+button[disabled] {
+  opacity: 0.6;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .task-form-container {
+    min-width: 280px;
+    max-width: 100%;
+  }
+  
+  .dialog-content {
+    padding: 16px 0;
+  }
+}
